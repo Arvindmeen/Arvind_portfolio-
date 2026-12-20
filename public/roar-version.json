@@ -1,16 +1,22 @@
 {
-  "version": "1.0.6",
-  "release_date": "2026-11-07",
-  "release_name": "Roar India Browser v1.0.6 (Closed Beta)",
-  "download_url": "https://github.com/Arvindmeen/Arvind_portfolio-/releases/download/v1.0.6/RoarSetup-1.0.6-x64.exe",
-  "portable_url": "https://github.com/Arvindmeen/Arvind_portfolio-/releases/download/v1.0.6/Roar-1.0.6-x64-portable.zip",
-  "sha256": "b1f6c92de618a4105bfc082a47763dca76b0e31642a435cc61520f13223f979e",
+  "version": "2.0.0",
+  "release_date": "2026-12-20",
+  "release_name": "Navera Browser v2.0.0",
+  "download_url": "https://github.com/Arvindmeen/Arvind_portfolio-/releases/download/v2.0.0/NaveraSetup-2.0.0-x64.exe",
+  "portable_url": "https://github.com/Arvindmeen/Arvind_portfolio-/releases/download/v2.0.0/Navera-2.0.0-x64-portable.zip",
+  "release_notes_url": "https://github.com/Arvindmeen/Arvind_portfolio-/releases/tag/v2.0.0",
+  "sha256": "ad54ad34a636918409e7010d0ce07f0caf8484f46c7965d0e9a453ed790a85ea",
+  "size": 160236888,
+  "signed": false,
   "changelog": [
-    "In-Place Update Engine: Silent background download with progress bar and seamless in-place upgrade",
-    "Native Windows C++ WinInet Bridge: Direct GitHub Releases API queries bypassing browser CORS restrictions",
-    "Strict Per-User Privacy Isolation: User profile, history, bookmarks, and sessions stored in %LOCALAPPDATA%\\Roar Browser\\User Data",
-    "Zero Developer Data Leakage: Clean per-user database and private identity sandbox on any PC",
-    "Auto-Prune Distribution Engine: Retains last two releases to conserve disk storage"
+    "Native UI & Menu Redesign: Refreshed toolbar, unified icon-rail settings, redesigned New Tab page, and side-opening submenus",
+    "Tab Groups & Bookmark Folders: Full native tab grouping and hierarchical bookmark folder management",
+    "Downloads Bubble & Controls: Live downloads flyout with pause, resume, and progress tracking plus session restore on startup",
+    "Clean YouTube & Strict Shield: Ad-only response filtering (`youtube_ad_filter`), updated uBlock/EasyList/Indian filter bundles, and hardened Strict Shield mode",
+    "Offline Phishing Protection: Expanded local `phishing_domains.txt` threat feed with zero external telemetry",
+    "Profile Isolation & Sign-In Safety: Strict separation between website OAuth logins and browser profile sign-in, with local avatar caching",
+    "Hardened `roar://` Bridge & Site Icons: Secured internal bridge endpoints, omnibox search-engine hints, and reliable site favicon probing",
+    "Verified Update & CAB Installer Engine: Native C++ `update_service` with SHA-256 verification and fast `makecab` self-extracting installer"
   ],
   "mandatory": false
 }

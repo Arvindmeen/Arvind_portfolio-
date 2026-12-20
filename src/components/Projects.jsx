@@ -3,6 +3,7 @@ import Reveal from './Reveal';
 import { ExternalLinkIcon, GithubIcon } from '../icons';
 import { TbTrain, TbMotorbike, TbCube, TbGauge, TbBrowser } from 'react-icons/tb';
 import { LuDownload, LuHeartPulse } from 'react-icons/lu';
+import { useEffect, useState } from 'react';
 
 const PROJECT_ICONS = {
   browser: TbBrowser,
@@ -14,6 +15,21 @@ const PROJECT_ICONS = {
 };
 
 export default function Projects() {
+  const [releaseDownloadUrl, setReleaseDownloadUrl] = useState('');
+
+  useEffect(() => {
+    const manifestPath = projects.find(project => project.releaseManifest)?.releaseManifest;
+    if (!manifestPath) return;
+
+    fetch(manifestPath, { cache: 'no-store' })
+      .then(response => {
+        if (!response.ok) throw new Error('Unable to load browser release manifest');
+        return response.json();
+      })
+      .then(manifest => setReleaseDownloadUrl(manifest.download_url || ''))
+      .catch(() => setReleaseDownloadUrl(''));
+  }, []);
+
   return (
     <section id="projects" className="py-14 md:py-16">
       <div className="max-w-5xl mx-auto px-6">
@@ -39,10 +55,11 @@ export default function Projects() {
           {projects.map((project, i) => {
             const ProjectIcon = PROJECT_ICONS[project.iconKey] || TbCube;
             const CardWrapper = project.downloadCta ? 'div' : 'a';
+            const demoUrl = project.releaseManifest ? releaseDownloadUrl : project.demo;
             const cardLinkProps = project.downloadCta
               ? {}
               : {
-                  href: project.demo !== '#' ? project.demo : project.repo,
+                  href: demoUrl !== '#' ? demoUrl : project.repo,
                   target: '_blank',
                   rel: 'noopener noreferrer',
                 };
@@ -65,7 +82,7 @@ export default function Projects() {
                     )}
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-3 transition-opacity duration-300">
                       <span
-                        onClick={e => { e.preventDefault(); e.stopPropagation(); window.open(project.demo, '_blank', 'noopener,noreferrer'); }}
+                        onClick={e => { e.preventDefault(); e.stopPropagation(); window.open(demoUrl, '_blank', 'noopener,noreferrer'); }}
                         className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white text-xs font-semibold hover:bg-white/30 transition-colors cursor-pointer">
                         <ExternalLinkIcon size={11} /> {project.demoLabel || 'Live Demo'}
                       </span>
@@ -96,7 +113,7 @@ export default function Projects() {
                       {!project.downloadCta && (
                         <div className="flex items-center gap-1.5 shrink-0">
                           <span
-                            onClick={e => { e.preventDefault(); e.stopPropagation(); window.open(project.demo, '_blank', 'noopener,noreferrer'); }}
+                            onClick={e => { e.preventDefault(); e.stopPropagation(); window.open(demoUrl, '_blank', 'noopener,noreferrer'); }}
                             className="w-7 h-7 rounded-full border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-500 transition-all cursor-pointer">
                             <ExternalLinkIcon size={12} />
                           </span>
@@ -113,8 +130,9 @@ export default function Projects() {
                     {project.downloadCta && (
                       <button
                         type="button"
-                        onClick={() => window.location.assign(project.demo)}
-                        className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white">
+                        disabled={!demoUrl || demoUrl === '#'}
+                        onClick={() => window.location.assign(demoUrl)}
+                        className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white">
                         <LuDownload size={16} /> {project.downloadCta}
                       </button>
                     )}
