@@ -1,22 +1,19 @@
 {
-  "version": "2.0.0",
+  "version": "2.0.3",
   "release_date": "2026-12-20",
-  "release_name": "Navera Browser v2.0.0",
-  "download_url": "https://github.com/Arvindmeen/Arvind_portfolio-/releases/download/v2.0.0/NaveraSetup-2.0.0-x64.exe",
-  "portable_url": "https://github.com/Arvindmeen/Arvind_portfolio-/releases/download/v2.0.0/Navera-2.0.0-x64-portable.zip",
-  "release_notes_url": "https://github.com/Arvindmeen/Arvind_portfolio-/releases/tag/v2.0.0",
-  "sha256": "ad54ad34a636918409e7010d0ce07f0caf8484f46c7965d0e9a453ed790a85ea",
-  "size": 160236888,
+  "release_name": "Navera Browser v2.0.3 — Google Default Search, Full navera:// Parity & Settings Fixes",
+  "download_url": "https://github.com/Arvindmeen/Arvind_portfolio-/releases/download/v2.0.3/NaveraSetup-2.0.3-x64.exe",
+  "portable_url": "https://github.com/Arvindmeen/Arvind_portfolio-/releases/download/v2.0.3/Navera-2.0.3-x64-portable.zip",
+  "release_notes_url": "https://github.com/Arvindmeen/Arvind_portfolio-/releases/tag/v2.0.3",
+  "sha256": "529ea64790f8f79521c3d6776e79d9ce1d893714bc60770f212250b488efe7ca",
+  "size": 155297576,
   "signed": false,
   "changelog": [
-    "Native UI & Menu Redesign: Refreshed toolbar, unified icon-rail settings, redesigned New Tab page, and side-opening submenus",
-    "Tab Groups & Bookmark Folders: Full native tab grouping and hierarchical bookmark folder management",
-    "Downloads Bubble & Controls: Live downloads flyout with pause, resume, and progress tracking plus session restore on startup",
-    "Clean YouTube & Strict Shield: Ad-only response filtering (`youtube_ad_filter`), updated uBlock/EasyList/Indian filter bundles, and hardened Strict Shield mode",
-    "Offline Phishing Protection: Expanded local `phishing_domains.txt` threat feed with zero external telemetry",
-    "Profile Isolation & Sign-In Safety: Strict separation between website OAuth logins and browser profile sign-in, with local avatar caching",
-    "Hardened `roar://` Bridge & Site Icons: Secured internal bridge endpoints, omnibox search-engine hints, and reliable site favicon probing",
-    "Verified Update & CAB Installer Engine: Native C++ `update_service` with SHA-256 verification and fast `makecab` self-extracting installer"
+    "Google Default Search: Google is now the default Omnibox, New Tab, and context-menu search engine",
+    "Full navera:// Scheme Parity: Added navera:// support across startup, session restore, bookmarks, history, favicons, and Shield reloads",
+    "Standalone Settings Repairs: Restored live handlers for autofill, passwords, permissions, privacy, and Tor settings pages",
+    "Bridge & Auth Isolation: Hardened Google avatar sync, JavaScript bridge parameters, and internal-page Data Saver sync",
+    "Installer, Icon & Brand Polish: Updated updater identity, installer prompts, shortcut bundling, and release packaging"
   ],
   "mandatory": false
 }

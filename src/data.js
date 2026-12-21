@@ -510,6 +510,7 @@ export const projects = [
     gradient: 'from-amber-600 to-yellow-600',
     image: '/projects/roar-browser.png',
     demo: '#',
+    releaseApi: 'https://api.github.com/repos/Arvindmeen/Arvind_portfolio-/releases/latest',
     releaseManifest: '/roar-version.json',
     demoLabel: 'Download Browser',
     downloadCta: 'Download for Windows',

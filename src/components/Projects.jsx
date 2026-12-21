@@ -14,21 +14,78 @@ const PROJECT_ICONS = {
   insurance: LuHeartPulse,
 };
 
+const loadLatestRelease = async browserProject => {
+  try {
+    const response = await fetch(browserProject.releaseApi, {
+      cache: 'no-store',
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+    if (!response.ok) throw new Error(`GitHub release request failed (${response.status})`);
+
+    const latestRelease = await response.json();
+    const installer = latestRelease.assets?.find(asset =>
+      /^NaveraSetup-.*-x64\.exe$/i.test(asset.name || '')
+    );
+    if (!installer?.browser_download_url) {
+      throw new Error('Latest GitHub release does not contain a Navera installer');
+    }
+
+    return {
+      downloadUrl: installer.browser_download_url,
+      version: latestRelease.tag_name?.replace(/^v/i, '') || '',
+    };
+  } catch (error) {
+    console.error(error);
+  }
+
+  try {
+    const response = await fetch(browserProject.releaseManifest, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`Release manifest request failed (${response.status})`);
+
+    const manifest = await response.json();
+    return {
+      downloadUrl: manifest.download_url || '',
+      version: manifest.version || '',
+    };
+  } catch (fallbackError) {
+    console.error(fallbackError);
+    return null;
+  }
+};
+
 export default function Projects() {
-  const [releaseDownloadUrl, setReleaseDownloadUrl] = useState('');
+  const [release, setRelease] = useState({ downloadUrl: '', version: '' });
+  const [isCheckingRelease, setIsCheckingRelease] = useState(false);
 
   useEffect(() => {
-    const manifestPath = projects.find(project => project.releaseManifest)?.releaseManifest;
-    if (!manifestPath) return;
+    const browserProject = projects.find(project => project.releaseManifest);
+    if (!browserProject) return;
 
-    fetch(manifestPath, { cache: 'no-store' })
-      .then(response => {
-        if (!response.ok) throw new Error('Unable to load browser release manifest');
-        return response.json();
-      })
-      .then(manifest => setReleaseDownloadUrl(manifest.download_url || ''))
-      .catch(() => setReleaseDownloadUrl(''));
+    let isCurrent = true;
+    loadLatestRelease(browserProject).then(latestRelease => {
+      if (latestRelease && isCurrent) setRelease(latestRelease);
+    });
+
+    return () => {
+      isCurrent = false;
+    };
   }, []);
+
+  const downloadLatestRelease = async () => {
+    const browserProject = projects.find(project => project.releaseManifest);
+    if (!browserProject) return;
+
+    setIsCheckingRelease(true);
+    const latestRelease = await loadLatestRelease(browserProject);
+    setIsCheckingRelease(false);
+
+    if (latestRelease?.downloadUrl) {
+      setRelease(latestRelease);
+      window.location.assign(latestRelease.downloadUrl);
+    } else if (release.downloadUrl) {
+      window.location.assign(release.downloadUrl);
+    }
+  };
 
   return (
     <section id="projects" className="py-14 md:py-16">
@@ -55,7 +112,7 @@ export default function Projects() {
           {projects.map((project, i) => {
             const ProjectIcon = PROJECT_ICONS[project.iconKey] || TbCube;
             const CardWrapper = project.downloadCta ? 'div' : 'a';
-            const demoUrl = project.releaseManifest ? releaseDownloadUrl : project.demo;
+            const demoUrl = project.releaseManifest ? release.downloadUrl : project.demo;
             const cardLinkProps = project.downloadCta
               ? {}
               : {
@@ -130,10 +187,12 @@ export default function Projects() {
                     {project.downloadCta && (
                       <button
                         type="button"
-                        disabled={!demoUrl || demoUrl === '#'}
-                        onClick={() => window.location.assign(demoUrl)}
+                        disabled={!demoUrl || demoUrl === '#' || isCheckingRelease}
+                        onClick={downloadLatestRelease}
                         className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white">
-                        <LuDownload size={16} /> {project.downloadCta}
+                        <LuDownload size={16} />
+                        {isCheckingRelease ? 'Checking latest release...' : project.downloadCta}
+                        {release.version && <span className="opacity-70">v{release.version}</span>}
                       </button>
                     )}
                   </div>
